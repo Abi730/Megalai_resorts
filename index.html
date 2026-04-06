@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megalai resorts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">MR</span>
+          <div>
+            <p>Megalai resorts</p>
+            <span>Resort booking and local discovery</span>
+          </div>
+        </div>
+        <a class="ghost-button" href="#booking">Book Your Stay</a>
+      </nav>
+
+      <section class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">Megalai Resort Experience</p>
+          <h1>Stay at the resort, then explore the best food and viewpoints around it.</h1>
+          <p class="lead">
+            A warm, elegant booking website for guests who want everything in one place:
+            room reservations, nearby restaurant picks, and QR codes that open exact map locations.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#booking">Reserve a Room</a>
+            <a class="secondary-button" href="#explore">See Nearby Places</a>
+          </div>
+          <ul class="hero-highlights">
+            <li>Live-style booking form</li>
+            <li>Restaurant QR code cards</li>
+            <li>Viewpoint QR code cards</li>
+          </ul>
+        </div>
+
+        <aside class="hero-panel">
+          <p class="panel-label">Featured Stay</p>
+          <h2>Premium Valley Suite</h2>
+          <p>Comfortable resort stay, scenic surroundings, peaceful mornings, and easy access to local discovery.</p>
+          <div class="price-row">
+            <strong>$320</strong>
+            <span>per night</span>
+          </div>
+          <div class="panel-stats">
+            <div>
+              <strong>4.9</strong>
+              <span>Guest rating</span>
+            </div>
+            <div>
+              <strong>18</strong>
+              <span>Nearby spots</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Concierge</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="section section-grid">
+        <div class="section-heading">
+          <p class="eyebrow">Why Guests Love It</p>
+          <h2>Built for booking and discovering more than just the room.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Fast resort booking</h3>
+            <p>Guests can choose dates, room type, guest count, and submit a reservation request in seconds.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Nearby dining guide</h3>
+            <p>Show standout restaurants near the resort so guests can plan dinners before they arrive.</p>
+          </article>
+          <article class="feature-card">
+            <h3>QR-based navigation</h3>
+            <p>Every featured place includes a QR code linked to map directions for mobile users.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section booking-section" id="booking">
+        <div class="section-heading">
+          <p class="eyebrow">Reserve Your Stay</p>
+          <h2>Book a room with a clean, guest-friendly form.</h2>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="bookingForm">
+            <label>
+              Full Name
+              <input type="text" name="name" placeholder="Alex Morgan" required>
+            </label>
+            <label>
+              Email Address
+              <input type="email" name="email" placeholder="alex@example.com" required>
+            </label>
+            <div class="split-fields">
+              <label>
+                Check-in
+                <input type="date" name="checkin" required>
+              </label>
+              <label>
+                Check-out
+                <input type="date" name="checkout" required>
+              </label>
+            </div>
+            <div class="split-fields">
+              <label>
+                Guests
+                <select name="guests">
+                  <option>1 Guest</option>
+                  <option>2 Guests</option>
+                  <option>3 Guests</option>
+                  <option>4 Guests</option>
+                </select>
+              </label>
+              <label>
+                Room Type
+                <select name="roomType" id="roomTypeSelect">
+                  <option>Loading rooms...</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Special Notes
+              <textarea name="notes" rows="4" placeholder="Airport pickup, dietary preferences, celebration plans..."></textarea>
+            </label>
+            <button type="submit" class="primary-button wide-button">Request Booking</button>
+          </form>
+
+          <div class="booking-summary">
+            <p class="panel-label">Booking Preview</p>
+            <h3>Your reservation details appear here.</h3>
+            <div id="bookingPreview" class="preview-card">
+              <p>Fill out the form to preview the guest booking summary.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section explore-section" id="explore">
+        <div class="section-heading">
+          <p class="eyebrow">Nearby Recommendations</p>
+          <h2>Restaurants and Yercaud attractions with QR codes for instant directions.</h2>
+        </div>
+
+        <div class="explore-columns">
+          <div>
+            <div class="column-header">
+              <h3>Good Restaurants Nearby</h3>
+              <p>Guests can scan to open directions on their phones.</p>
+            </div>
+            <div class="places-grid" id="restaurantsGrid"></div>
+          </div>
+
+          <div>
+            <div class="column-header">
+              <h3>Best Attractions Nearby</h3>
+              <p>Perfect for sightseeing, photography, boating, and scenic walks.</p>
+            </div>
+            <div class="places-grid" id="viewpointsGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="placeCardTemplate">
+    <article class="place-card">
+      <div class="place-copy">
+        <div class="place-meta">
+          <span class="tag"></span>
+          <span class="distance"></span>
+        </div>
+        <h4></h4>
+        <p class="description"></p>
+        <a class="map-link" target="_blank" rel="noreferrer">Open location</a>
+      </div>
+      <div class="qr-panel">
+        <img alt="">
+        <p>Scan for map</p>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
